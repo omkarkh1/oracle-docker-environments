@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  oracle-21c:
+    image: jamj2000/oracle-xe-21c
+    ports:
+      - "1521:1521"
+      - "5500:5500"
+    environment:
+      - ORACLE_PWD=mysecurepassword
+    volumes:
+      - ./environments/basic/scripts:/opt/oracle/scripts/startup
+      - oracle-data:/opt/oracle/oradata
+
+volumes:
+  oracle-data:
